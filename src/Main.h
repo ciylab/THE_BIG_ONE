@@ -38,11 +38,11 @@ class Main: public Module {
     public:
         Main() : Module() {
             this->add(parameter{" CONFIG", 0, 0, 0, 0, 0});
-            this->add(parameter{" PLAY  ", 0, 0, 0, 7, 16});
-            this->add(parameter{" LOAD  ", 0, 0, 0, 8, 32});
-            this->add(parameter{" SAVE  ", 1, 1, 1, 8, 40});
-            this->add(parameter{" CALIBR", 0, 0, 0, 0, 48});
-            this->add(parameter{" LED IN", 0, 0, 0, 5, 56});
+            this->add(parameter{" PLAY  ", 0, 0, 0, 7, 8});
+            this->add(parameter{" LOAD  ", 0, 0, 0, 8, 16});
+            this->add(parameter{" SAVE  ", 1, 1, 1, 8, 24});
+            this->add(parameter{" CALIBR", 0, 0, 0, 0, 32});
+            this->add(parameter{" LED   ", 0, 0, 0, 5, 48});
             this->setMenu();
         }
         void getString(int val, char temp[8]) {

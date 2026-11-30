@@ -13,7 +13,7 @@
 #ifndef TIME_H
 #define TIME_H
 #include "Module.h"
-#define DEFAULT_BPM 30
+#define DEFAULT_BPM 120
 
 class Time: public Module {
     private:

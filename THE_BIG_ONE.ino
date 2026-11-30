@@ -74,7 +74,7 @@ void setup() {
      * SPI dac
      */
     init_dac();
-    delay(1000);    // to have time to read the welcome page
+    delay(2000);    // to have time to read the welcome page
     oled.newPage(); //
 }
 
