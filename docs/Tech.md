@@ -3,7 +3,7 @@
 **Alimentation** :
 
 * Bus Eurorack : 5v
-	- arduino nano R4 Renesas : 42mA
+	<!-- arduino nano R4 Renesas : 42mA -->
 	- STM32 BluePill : 24 mA
 
 **Dimensions** :
@@ -20,4 +20,4 @@
 **Plateforme** :
 
 * STMicroelectronics:stm32 2.12.0
-* arduino:renesas_uno:nanor4 1.6.0
+<!-- * arduino:renesas_uno:nanor4 1.6.0 -->

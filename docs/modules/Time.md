@@ -16,6 +16,6 @@ Ce module essentiel  permet de gérer l'horloge et est présent par défaut dans
 
 _Remarques_
 
-* si TIME est configuré avec une sortie MIDI alors un métronome est activé sur le canal choisit
+* si TIME est configuré avec une sortie MIDI alors un métronome est activé sur le canal choisi
 
 
