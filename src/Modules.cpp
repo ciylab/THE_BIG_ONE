@@ -60,7 +60,7 @@ Module *Modules::getModule(byte num) {
             return new Random(num, "RANDOM");
             break;
         case 3:
-            return new Simple(num, "SIMPLE");
+            return new Simple(num, "MIDI");
             break;
         case 4:
             return new Drum(num, "DRUM");

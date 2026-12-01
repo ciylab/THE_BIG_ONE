@@ -39,8 +39,8 @@ void setup() {
 #ifdef DEBUG
     Serial.begin(9600);
 #endif
-    pin_init();   // init all pins
     oled.begin(); // font and welcome page
+    pin_init();   // init all pins
     /*
      * Midi part.
      */

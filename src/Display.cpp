@@ -10,10 +10,13 @@
 
 extern Modules *myModules;
 
-// only for testing
-// U8X8_SSD1306_128X64_VCOMH0_SW_I2C u8x8(PB4, PB5, U8X8_PIN_NONE);
-// real
+#ifdef nanor4
+U8X8_SSD1306_128X64_NONAME_SW_I2C u8x8(A5, A4, U8X8_PIN_NONE);
+//U8X8_SSD1306_128X64_NONAME_HW_I2C u8x8(U8X8_PIN_NONE);
+#elif bluepill
+//U8X8_SSD1306_128X64_NONAME_SW_I2C u8x8(PB4, PB5, U8X8_PIN_NONE);
 U8X8_SSD1306_128X64_NONAME_HW_I2C u8x8(U8X8_PIN_NONE);
+#endif
 
 char Display::buffer[64];
 byte Display::charIndex = 0;
@@ -31,11 +34,25 @@ Display::Display() {
 }
 
 void Display::begin() {
-    delay(250);
+#ifdef nanor4
+    /*
+    delay(500);
     u8x8.begin();
+    delay(300);
+    u8x8.setPowerSave(1); // Éteint l'écran et sa pompe de charge
+    delay(100);
+    u8x8.setPowerSave(0); // Rallume proprement la pompe de charge
+    */
+#endif
+    u8x8.begin();
+#ifdef bluepill
     Wire.setClock(100000);
+    u8x8.setBusClock(100000);
+    delay(100);
+    u8x8.begin();
     u8x8.setPowerSave(0);
     u8x8.clear();
+#endif
     u8x8.setFont(my_u8x8_font_7x14_1x2_r);
     welcome();
 }
