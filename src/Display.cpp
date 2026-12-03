@@ -39,8 +39,8 @@ void Display::begin() {
     u8x8.begin();
 #elif bluepill
     // alternative avec l'alimentation par une broche
-    /*  
-    const int OLED_VCC = PB12; // une broche libre (ex: PB12, PA8...)
+     
+    const int OLED_VCC = PB11; // une broche libre (ex: PB12, PA8...)
     // 1. Maintenir l'écran totalement éteint pendant 
     // la montée du rack Eurorack 
     pinMode(OLED_VCC, OUTPUT);
@@ -56,7 +56,7 @@ void Display::begin() {
     Wire.begin();
     Wire.setClock(100000);
     u8x8.begin();
-    */
+    /*
     delay(500);
     Wire.begin();
     Wire.setClock(100000);
@@ -64,6 +64,7 @@ void Display::begin() {
     u8x8.setPowerSave(1);
     delay(100);
     u8x8.setPowerSave(0);
+    */
 #endif
     u8x8.setFont(my_u8x8_font_7x14_1x2_r);
     welcome();
