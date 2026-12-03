@@ -1,6 +1,6 @@
-## SIMPLE
+## MIDI
 
-Comme son nom le suggère c'est un simple module de redirection essentiellement configuré pour ses entrées/sorties.
+Simple module de redirection configuré pour les entrées/sorties.
 
 ~~~~~~~
 >MIN

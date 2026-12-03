@@ -1,5 +1,5 @@
 ## PRÉSENTATION
-Ce code permet de gérer un module qui possède des entrées et des sorties MIDI/CV/GATE. Les entrées et les sorties sont associées par des algorithmes.
+Ce code permet de gérer un module qui possède des entrées et des sorties MIDI/CV/GATE. Les entrées et les sorties sont associées par des algorithmes. Une configuration est constituée de 8 modules à choisir dans la liste qui suit. Il est possible de sauvegarder 8 configurations.
 
 ## MODE D'EMPLOI
 À la mise sous tension les leds s'allument à tour de rôle pendant que l'écran affiche pendant quelques secondes un message d'information suivi du numéro de version :
@@ -14,17 +14,17 @@ Ce code permet de gérer un module qui possède des entrées et des sorties MIDI
 La page principale permet les manipulations de base :
 
 ~~~~~~~
->CONFIG
- PLAY
+>CONFIG PLAY
  LOAD   SAVE
- CALIBR SIGNAL 
+ CALIBR
+ LED
 ~~~~~~~
 
 **Navigation** :
 
   - on tourne l'encodeur gauche pour naviguer dans le menu
   - on presse l'encodeur gauche pour remonter (hiérarchie)
-  - on tourne l'encodeur droit pour charger la page CONF/PLAY ou modifier la valeur
+  - on tourne l'encodeur droit pour charger la page CONFIG/PLAY ou modifier la valeur
   - on presse l'encodeur droit pour valider la modification
 
 Une configuration consiste à choisir un algorithme, une entrée et une sortie parmi :
@@ -49,7 +49,7 @@ Une configuration consiste à choisir un algorithme, une entrée et une sortie p
 **Algorithmes** :
 
   - ____ : ne fait rien (none)
-  - SIMPLE : redirection du canal MIDI ou MIDI vers CV/GATE
+  - MIDI : redirection du canal MIDI ou MIDI vers CV/GATE
   - RAND : générateur aléatoire
   - LOOPER : enregistrement d'une séquence
   - BASS : quelques notes (ligne de basse)
@@ -73,7 +73,7 @@ La calibration **CALIBR** permet de contrôler la justesse des notes sur un rack
 
 La page **PLAY** permet d'accéder aux paramètres de chacun des 8 modules.
 
-La sortie **SIGNAL** assigne la led rouge à l'un des gates.
+La sortie **LED** assigne la led rouge à l'un des gates.
 
 Il est possible de sauvegarder **SAVE** ou de charger **LOAD** une configuration. La validation se fait par pression de l'encodeur droit. Il y a 8 slots. Chaque slot contient les 8 modules y compris les éventuelles séquences du looper. Le premier slot **FACT** est modifiable mais ne peut pas être écrasé. On peut le sauvegarder sur un des autres 7 slots. Sur le même principe le premier module d'une configuration sera toujours **TIME** pour la gestion de l'horloge. Il n'y aura pas d'autre module disponible en première position.
 

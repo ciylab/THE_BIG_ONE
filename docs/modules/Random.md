@@ -1,4 +1,4 @@
-## RANDOM
+## RAND
 
 Générateur aléatoire de notes.
 
