@@ -23,6 +23,8 @@
 #define CLK2      D7
 #define DT2       D8
 #define SW2       D9
+#define SCL_PIN   A5
+#define SDA_PIN   A4
 #elif bluepill
 #define CS1       PB0    //!< dual DAC.
 #define CS2       PA3    //!< simple DAC.
@@ -39,6 +41,8 @@
 #define DT2       PA0
 #define SW2       PA2
 #define LED       PB9
+#define SCL_PIN   PB6
+#define SDA_PIN   PB7
 #endif
 
 /**

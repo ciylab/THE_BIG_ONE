@@ -11,10 +11,10 @@
 extern Modules *myModules;
 
 #ifdef nanor4
-U8X8_SSD1306_128X64_NONAME_SW_I2C u8x8(A5, A4, U8X8_PIN_NONE);
-//U8X8_SSD1306_128X64_NONAME_HW_I2C u8x8(U8X8_PIN_NONE);
+//U8X8_SSD1306_128X64_NONAME_SW_I2C u8x8(SCL_PIN, SDA_PIN, U8X8_PIN_NONE);
+U8X8_SSD1306_128X64_NONAME_HW_I2C u8x8(U8X8_PIN_NONE);
 #elif bluepill
-//U8X8_SSD1306_128X64_NONAME_SW_I2C u8x8(PB4, PB5, U8X8_PIN_NONE);
+//U8X8_SSD1306_128X64_NONAME_SW_I2C u8x8(SCL_PIN, SDA_PIN, U8X8_PIN_NONE);
 U8X8_SSD1306_128X64_NONAME_HW_I2C u8x8(U8X8_PIN_NONE);
 #endif
 
@@ -35,28 +35,40 @@ Display::Display() {
 
 void Display::begin() {
 #ifdef nanor4
-    /*
     delay(500);
     u8x8.begin();
-    delay(300);
-    u8x8.setPowerSave(1); // Éteint l'écran et sa pompe de charge
-    delay(100);
-    u8x8.setPowerSave(0); // Rallume proprement la pompe de charge
-    */
-#endif
-    u8x8.begin();
-#ifdef bluepill
+#elif bluepill
+    // alternative avec l'alimentation par une broche
+    /*  
+    const int OLED_VCC = PB12; // une broche libre (ex: PB12, PA8...)
+    // 1. Maintenir l'écran totalement éteint pendant 
+    // la montée du rack Eurorack 
+    pinMode(OLED_VCC, OUTPUT);
+    digitalWrite(OLED_VCC, LOW);
+    delay(500);
+
+    // 2. Allumer l'écran d'un coup sec
+    digitalWrite(OLED_VCC, HIGH);
+    delay(50); // Laisse le temps à la pompe de charge 
+               // de l'OLED de démarrer
+
+    // 3. Démarrer l'I2C et l'affichage ensuite seulement
+    Wire.begin();
     Wire.setClock(100000);
-    u8x8.setBusClock(100000);
-    delay(100);
     u8x8.begin();
+    */
+    delay(500);
+    Wire.begin();
+    Wire.setClock(100000);
+    u8x8.begin();
+    u8x8.setPowerSave(1);
+    delay(100);
     u8x8.setPowerSave(0);
-    u8x8.clear();
 #endif
     u8x8.setFont(my_u8x8_font_7x14_1x2_r);
     welcome();
 }
-    
+
 void Display::putChar(byte position, char c) {
     u8x8.drawGlyph(position % 16, 2 * (position / 16), c);
 }
@@ -76,7 +88,7 @@ void Display::display() {
         return;
     }
     while (charIndex < endPosition && 
-        screen[charIndex] == buffer[charIndex]) {
+            screen[charIndex] == buffer[charIndex]) {
         charIndex++;
     }
     putChar(charIndex, buffer[charIndex]);
@@ -112,7 +124,7 @@ void Display::show_value(int val) {
     if(Modules::current == MAIN && 
             (cursor_num == 0    // CONF
              || cursor_num == 1 // PLAY
-             )) {
+            )) {
         return;
     }
     char temp[8];

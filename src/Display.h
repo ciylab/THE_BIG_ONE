@@ -47,6 +47,10 @@ class Display {
          */
         Display();
         /**
+         * @brief Test 
+         */
+        bool isOk();        
+        /**
          * @brief font and welcome
          */
         void begin();

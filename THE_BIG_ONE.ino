@@ -39,20 +39,8 @@ void setup() {
 #ifdef DEBUG
     Serial.begin(9600);
 #endif
-    oled.begin(); // font and welcome page
     pin_init();   // init all pins
-    /*
-     * Midi part.
-     */
-    MIDI.begin(MIDI_CHANNEL_OMNI);
-    MIDI.turnThruOff();
-    MIDI.setHandleNoteOn(handleNoteOn);
-    MIDI.setHandleNoteOff(handleNoteOff);
-    MIDI.setHandleClock(handleClock);
-    MIDI.setHandleStart(handleStart);
-    MIDI.setHandleStop(handleStop);
-    MIDI.setHandleProgramChange(handleProgramChange);
-    MIDI.setHandleControlChange(handleControlChange);
+    oled.begin(); // font and welcome page
     /*
      * left encoder
      */
@@ -66,6 +54,18 @@ void setup() {
     right = new Versatile_RotaryEncoder(CLK2, DT2, SW2);
     right->setHandleRotate(r_handleRotate);
     right->setHandlePress(r_handlePress);
+    /*
+     * Midi part.
+     */
+    MIDI.begin(MIDI_CHANNEL_OMNI);
+    MIDI.turnThruOff();
+    MIDI.setHandleNoteOn(handleNoteOn);
+    MIDI.setHandleNoteOff(handleNoteOff);
+    MIDI.setHandleClock(handleClock);
+    MIDI.setHandleStart(handleStart);
+    MIDI.setHandleStop(handleStop);
+    MIDI.setHandleProgramChange(handleProgramChange);
+    MIDI.setHandleControlChange(handleControlChange);
     /*
      * load data from eeprom
      */

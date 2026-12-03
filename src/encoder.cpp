@@ -4,6 +4,7 @@
 
 #include "dac.h"     // For calibrate
 #include "Modules.h" // To change values
+const int PIN_HARD_RESET = 12;   // Fil entre D12 et RST
 
 /**
  * The 12 modules.
