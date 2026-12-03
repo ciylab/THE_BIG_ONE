@@ -1,14 +1,14 @@
 /**
- * @class Miniseq
+ * @class Bass
  * @brief Just a bass line generator up to 5 notes
  *
  * tempo parameter is used to slow down
  */
-#ifndef MINISEQ_H
-#define MINISEQ_H
+#ifndef BASS_H
+#define BASS_H
 #include "../Module.h"
 
-class Miniseq: public Module {
+class Bass: public Module {
     private:
         /// note on tick for note off tick is start + gate
         unsigned long start;
@@ -19,7 +19,7 @@ class Miniseq: public Module {
         void startPlay(byte pitch);
         void stopPlay(byte pitch);
     public:
-        Miniseq(byte indexInList, const char* name) : 
+        Bass(byte indexInList, const char* name) : 
             Module(indexInList, name) {
                 this->add(parameter{" LENGTH", 0, 0, 0, 5, 0});
                 this->add(parameter{" GATE  ", 1, 1, 1, 5, 8});

@@ -19,7 +19,7 @@
  */
 
 #include "modules/Drum.h"
-#include "modules/Miniseq.h"
+#include "modules/Bass.h"
 #include "modules/Random.h"
 #include "modules/Simple.h"
 #include "modules/Looper.h"
@@ -54,7 +54,7 @@ Module *Modules::getModule(byte num) {
             return new Time(num, "TIME");
             break;
         case 1:
-            return new Miniseq(num, "BASS");
+            return new Bass(num, "BASS");
             break;
         case 2:
             return new Random(num, "RANDOM");

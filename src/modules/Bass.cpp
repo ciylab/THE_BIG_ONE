@@ -1,5 +1,5 @@
 /**
- * @file Miniseq.cpp
+ * @file Bass.cpp
  */
 
 #include <MIDI.h>
@@ -8,25 +8,25 @@
 #include "../midi.h"
 #include "../dac.h"
 #include "../encoder.h"
-#include "Miniseq.h"
+#include "Bass.h"
 
 using namespace MIDI_NAMESPACE;
 extern MidiInterface<SerialMIDI<HardwareSerial>> MIDI; /**<interface MIDI*/
 
-void Miniseq::startPlay(byte pitch) {
+void Bass::startPlay(byte pitch) {
     this->parameters[2 + noteIndex].buffer = pitch;
     startPlayMIDI(pitch);
     startPlayCV(pitch);
     startPlayGate();
 }
 
-void Miniseq::stopPlay(byte pitch) {
+void Bass::stopPlay(byte pitch) {
     stopPlayMIDI(pitch);
     stopPlayGate();
     noteIndex = (noteIndex + 1) % this->parameters[0].value; 
 }
 
-void Miniseq::execute() {
+void Bass::execute() {
     if(this->parameters[0].value == 0) {
         return ;
     }
@@ -43,15 +43,15 @@ void Miniseq::execute() {
     }
 }
 
-void Miniseq::l_handlePress() {
+void Bass::l_handlePress() {
     Modules::current = PLAY; 
     Display::newPage();
 }
 
-void Miniseq::r_handlePress() {
+void Bass::r_handlePress() {
 }
 
-void Miniseq::handleNoteOn(byte channel, byte pitch, byte velocity) {
+void Bass::handleNoteOn(byte channel, byte pitch, byte velocity) {
     if(channel != this->io[0].value) {
         return;
     }
@@ -61,7 +61,7 @@ void Miniseq::handleNoteOn(byte channel, byte pitch, byte velocity) {
     startPlay(this->parameters[2 + noteIndex].value);
 }
 
-void Miniseq::handleNoteOff(byte channel, byte pitch, byte velocity) {
+void Bass::handleNoteOff(byte channel, byte pitch, byte velocity) {
     if(channel != this->io[0].value) {
         return;
     }
